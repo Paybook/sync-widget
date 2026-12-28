@@ -59,6 +59,26 @@ And add this line in the `<body>` element:
 
 This will expose the `SyncfyWidget` class in the global window object.
 
+#### Pin a version (recommended for production)
+
+The `syncfy.com/widget/v3/` files change with every release. To load an exact version, and have the browser reject the file if its content is altered, use a fixed version with the `integrity` attribute:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@syncfy/authentication-widget@2.2.4/dist/syncfy-authentication-widget.css"
+  integrity="sha384-qAijcEHVvfueFCrmKAspOEVimM1ac1J7LMS0PD203/rEou7F+4n8Fqus1EKcTRnF"
+  crossorigin="anonymous"
+/>
+<script
+  src="https://cdn.jsdelivr.net/npm/@syncfy/authentication-widget@2.2.4/dist/syncfy-authentication-widget.umd.js"
+  integrity="sha384-0usDufekVPU0uSO7ADQI+pLr6gkJCfC17MvIbVGELdnN5DQyghvX1pFnlF9rwI44"
+  crossorigin="anonymous"
+></script>
+```
+
+A pinned version does not receive fixes automatically. When you upgrade, change the version and both `integrity` values.
+
 ---
 
 <br />
